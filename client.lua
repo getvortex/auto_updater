@@ -112,4 +112,4 @@ local response = request({
     Body = encoded
 })
 config = loadstring(HttpService:JSONDecode(response.Body).output)()
-config.SilentAimRemote:FireServer()
+print(config.EquipRemoteEvent:GetFullName())
