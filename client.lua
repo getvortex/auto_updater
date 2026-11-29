@@ -69,6 +69,7 @@ local scripts = {
     {"moneyDropInteractable", game:GetService("ReplicatedStorage").Code.components.interactables.moneyDropInteractable},
     {"driveSeatInteractable", game:GetService("ReplicatedStorage").Code.components.interactables.driveSeatInteractable},
     {"interactable", game:GetService("ReplicatedStorage").Code.components.interactables.interactable},
+    {"enterJoinCode", game:GetService("StarterPlayer").StarterPlayerScripts.Code.layout.components.apps.serverApp.enterJoinCode}
 }
 
 local weatherpath
@@ -104,7 +105,7 @@ end
 local encoded = HttpService:JSONEncode(archive)
 
 local response = request({
-    Url = "http://localhost:4342/process",
+    Url = "http://localhost:4943/process",
     Method = "POST",
     Headers = {
         ["Content-Type"] = "application/json"
