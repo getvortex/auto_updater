@@ -1,12 +1,64 @@
 # EMH Autoupdater
 
-This is my server-based version of the EMH Autoupdater, which was originally developed entirely in Lua. The original version required the script maintainer to manually update the remote references after every game update that broke the script. I also included a somewhat "archive" of Remote Events, by version. Usually takes 0.4s per request
+The EMH Autoupdater is a server-based version of my original and private Lua implementation, which required the script maintainer to manually update remote references after every game update that broke compatibility.
+
+The new implementation moves the extraction process to the server, significantly reducing the workload on the client.
+
+It also includes an archive of RemoteEvents organized by game version, allowing previously extracted references to be retained and accessed.
+
+**Average response time:** ~0.4 seconds per request.
 
 ## What is this?
 
-The EMH Autoupdater efficiently extracts RemoteEvents from client bytecode and retrieves usable RemoteEvent references and component IDs required for in-game interactions.
+The EMH Autoupdater extracts RemoteEvent references from client bytecode and provides the corresponding identifiers and component IDs used by the project.
 
-This replaces the inefficient approach used by other scripts, where the client has to decompile every script and identify the required remotes itself. By handling this process server-side, the workload on the client is significantly reduced.
+Traditionally, scripts handled this process entirely on the client by decompiling multiple scripts and identifying the required references themselves. This can be performance-heavy and unnecessarily increases client workload.
+
+By moving the extraction process server-side, the client no longer needs to perform the entire extraction process locally.
+
+## How to use
+
+### Requirements
+
+- Python (version specified in `.python-version`)
+- [uv](https://docs.astral.sh/uv/)
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/getvortex/auto_updater.git
+cd auto_updater
+```
+
+Install the dependencies:
+
+```bash
+uv sync --locked
+```
+
+### Configuration
+
+The application is configured through environment variables in `.env`.
+
+| Variable | Description | Default |
+|---|---|---|
+| `VERSION_CACHE` | Enables or disables version caching. | `false` |
+| `MAX_CONCURRENT_DECOMPILES` | Maximum concurrent decompilation tasks. | `8` |
+| `PORT` | Server listening port. | `4943` |
+
+### Starting the server
+
+Start the application using:
+
+```bash
+uv run main.py
+```
+
+Once the server is running, execute `client.lua` to test the server.
+
+If everything is working correctly, it should print the full instance path of the `EquipRemoteEvent`.
 
 ## How to add new RemoteEvents
 
@@ -106,3 +158,9 @@ Always verify your RemoteEvent references after every game update.
 Developers may restructure their code, move RemoteEvent calls, or introduce new ones. This can change the order in which the events appear and cause previously working indices to point to different RemoteEvents.
 
 If that happens, repeat the extraction process and update the corresponding entries in `maketable()`.
+
+## RemoteEvent Archive
+
+The autoupdater also maintains an archive of extracted RemoteEvents organized by game version.
+
+
