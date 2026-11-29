@@ -1,6 +1,6 @@
 # EMH Autoupdater
 
-This is my server-based version of the EMH Autoupdater, which was originally developed entirely in Lua. The original version required the script maintainer to manually update the remote references after every game update that broke the script. I also included a somewhat "archive" of Remote Events, by version.
+This is my server-based version of the EMH Autoupdater, which was originally developed entirely in Lua. The original version required the script maintainer to manually update the remote references after every game update that broke the script. I also included a somewhat "archive" of Remote Events, by version. Usually takes 0.4s per request
 
 ## What is this?
 

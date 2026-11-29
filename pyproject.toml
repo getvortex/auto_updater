@@ -1,0 +1,10 @@
+[project]
+name = "auto-updater"
+version = "1"
+description = "EMH Autoupdater"
+readme = "README.md"
+dependencies = [
+    "aiohttp>=3.14.5",
+    "fastapi[standard]>=0.165.0",
+    "python-dotenv>=1.2.4",
+]
